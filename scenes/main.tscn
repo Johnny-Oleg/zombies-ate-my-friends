@@ -1,0 +1,643 @@
+[gd_scene load_steps=24 format=4 uid="uid://dxtuljwb0oj50"]
+
+[ext_resource type="Texture2D" uid="uid://22txnm0o3o4s" path="res://sprites/zombie_top-down-shooter/Tilesheet/tilesheet_complete.png" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://bwthb7gkqvrs2" path="res://sprites/zombie_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bsbe3j3cpujkw" path="res://sprites/game_ui-pack/PNG/Red/Default/button_rectangle_depth_border.png" id="2_sugp2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
+texture = ExtResource("1_0wfyh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tbgi4"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_jyhfs")
+
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font_size = 70
+font_color = Color(0.7924555, 0, 0.09244568, 1)
+outline_size = 25
+outline_color = Color(0.28377482, 0.17599964, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o6xl0"]
+font_size = 35
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+bg_color = Color(0.73488724, 0.08565856, 0.34940282, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbgi4"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_jyhfs"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_tipki"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_85g3d"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_choun"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya4ey"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_eb6dy"]
+font_size = 60
+font_color = Color(0.6407386, 0.17241606, 0.02255638, 1)
+outline_size = 20
+outline_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+
+[sub_resource type="Animation" id="Animation_trceg"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("menuButton:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_a8y0u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("menuButton:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Panel:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.3882353, 0.09019608, 0.105882354, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jkv2x"]
+resource_name = "game_over"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.3882353, 0.09019608, 0.105882354, 0), Color(0.3882353, 0.09019608, 0.105882354, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("menuButton:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jbj1t"]
+_data = {
+&"RESET": SubResource("Animation_a8y0u"),
+&"game_over": SubResource("Animation_jkv2x"),
+&"idle": SubResource("Animation_trceg")
+}
+
+[node name="main" type="Node2D"]
+
+[node name="UI" type="Node2D" parent="."]
+
+[node name="menu" type="CanvasLayer" parent="UI"]
+visible = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="UI/menu"]
+tile_map_data = PackedByteArray("AAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD+/wYAAAAAAAAAAAD+/wcAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD+/woAAAAAAAAAAAD+/wsAAAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAD//wgAAAAAAAAAAAD//wkAAAAAAAAAAAD//woAAAAAAAAAAAD//wsAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAP//AAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAP//AAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAP//AAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAP//AAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAP//AAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAALAP//AAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAP//AAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAP//AAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAAOAP//AAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAP//AAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAP//AAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAP//AAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAASAP//AAAAAAAAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAATAP//AAAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAATAAIAAAAAAAAAAAATAAMAAAAAAAAAAAATAAQAAAAAAAAAAAATAAUAAAAAAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAAUAP//AAAAAAAAAAAUAAAAAAAAAAAAAAAUAAEAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAQAAAAAAAAAAAAUAAUAAAAAAAAAAAAUAAYAAAAAAAAAAAAUAAcAAAAAAAAAAAAUAAgAAAAAAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_tbgi4")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/menu"]
+position = Vector2(581, -15)
+amount = 9
+texture = ExtResource("2_jyhfs")
+lifetime = 2.0
+preprocess = 2.0
+speed_scale = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(570, 1)
+gravity = Vector2(0, 500)
+angle_min = -90.0
+angle_max = -90.0
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+
+[node name="LabelTitle" type="Label" parent="UI/menu"]
+offset_right = 1151.0
+offset_bottom = 315.0
+text = "Zombies Ate My Friends"
+label_settings = SubResource("LabelSettings_tefeu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buttonPlay" type="Node2D" parent="UI/menu"]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/menu/buttonPlay"]
+offset_left = 449.0
+offset_top = 345.0
+offset_right = 732.0
+offset_bottom = 423.0
+texture = ExtResource("2_sugp2")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Play" type="Label" parent="UI/menu/buttonPlay"]
+offset_left = 454.0
+offset_top = 350.0
+offset_right = 730.0
+offset_bottom = 419.0
+text = "Play"
+label_settings = SubResource("LabelSettings_o6xl0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonPlay" type="Button" parent="UI/menu/buttonPlay"]
+offset_left = 450.0
+offset_top = 345.0
+offset_right = 732.0
+offset_bottom = 422.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tipki")
+
+[node name="inGame" type="CanvasLayer" parent="UI"]
+
+[node name="gameScreen" type="Node2D" parent="UI/inGame"]
+
+[node name="healthBar" type="ProgressBar" parent="UI/inGame/gameScreen"]
+offset_left = 19.0
+offset_top = 20.0
+offset_right = 302.0
+offset_bottom = 47.0
+theme_override_styles/background = SubResource("StyleBoxFlat_sugp2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jyhfs")
+max_value = 90.0
+value = 90.0
+show_percentage = false
+
+[node name="buttonQuit" type="Node2D" parent="UI/inGame/gameScreen"]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/inGame/gameScreen/buttonQuit"]
+offset_left = 1009.0
+offset_top = 13.0
+offset_right = 1126.0
+offset_bottom = 53.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/inGame/gameScreen/buttonQuit"]
+offset_left = 1010.0
+offset_top = 14.0
+offset_right = 1124.0
+offset_bottom = 49.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="UI/inGame/gameScreen/buttonQuit"]
+offset_left = 1010.0
+offset_top = 13.0
+offset_right = 1125.0
+offset_bottom = 51.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tefeu")
+
+[node name="LabelMoney" type="Label" parent="UI/inGame/gameScreen"]
+offset_left = 1013.0
+offset_top = 66.0
+offset_right = 1125.0
+offset_bottom = 103.0
+text = "000000"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="LabelWave" type="Label" parent="UI/inGame/gameScreen"]
+offset_left = 1013.0
+offset_top = 567.0
+offset_right = 1125.0
+offset_bottom = 609.0
+text = "Wave: 01"
+label_settings = SubResource("LabelSettings_jyhfs")
+
+[node name="ammoText" type="Node2D" parent="UI/inGame/gameScreen"]
+
+[node name="LabelAmmo" type="Label" parent="UI/inGame/gameScreen/ammoText"]
+offset_left = 19.0
+offset_top = 71.0
+offset_right = 131.0
+offset_bottom = 113.0
+text = "00/000"
+label_settings = SubResource("LabelSettings_tipki")
+
+[node name="LabelReloading" type="Label" parent="UI/inGame/gameScreen/ammoText"]
+visible = false
+offset_left = 19.0
+offset_top = 71.0
+offset_right = 131.0
+offset_bottom = 113.0
+text = "Reloading..."
+label_settings = SubResource("LabelSettings_tipki")
+
+[node name="gunName" type="Node2D" parent="UI/inGame/gameScreen"]
+
+[node name="LabelPistol" type="Label" parent="UI/inGame/gameScreen/gunName"]
+offset_left = 191.0
+offset_top = 70.0
+offset_right = 303.0
+offset_bottom = 112.0
+text = "Pistol"
+label_settings = SubResource("LabelSettings_tipki")
+
+[node name="LabelSilencer" type="Label" parent="UI/inGame/gameScreen/gunName"]
+visible = false
+offset_left = 191.0
+offset_top = 70.0
+offset_right = 303.0
+offset_bottom = 112.0
+text = "Silencer"
+label_settings = SubResource("LabelSettings_tipki")
+
+[node name="LabelMachine" type="Label" parent="UI/inGame/gameScreen/gunName"]
+visible = false
+offset_left = 19.0
+offset_top = 71.0
+offset_right = 131.0
+offset_bottom = 113.0
+text = "Machine"
+label_settings = SubResource("LabelSettings_tipki")
+
+[node name="store" type="CanvasLayer" parent="UI"]
+
+[node name="storeComponents" type="Node2D" parent="UI/store"]
+
+[node name="pistolStore" type="Node2D" parent="UI/store/storeComponents"]
+visible = false
+position = Vector2(-100, 6)
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/pistolStore"]
+offset_right = 1153.0
+offset_bottom = 243.0
+text = "Pistol"
+label_settings = SubResource("LabelSettings_85g3d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyGunButton" type="Node2D" parent="UI/store/storeComponents/pistolStore"]
+position = Vector2(306, 235)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/store/storeComponents/pistolStore/buyGunButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/pistolStore/buyGunButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Gun Price: 1500"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyGunButton" type="Button" parent="UI/store/storeComponents/pistolStore/buyGunButton"]
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="buyAmmoButton" type="Node2D" parent="UI/store/storeComponents/pistolStore"]
+position = Vector2(721, 232)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/store/storeComponents/pistolStore/buyAmmoButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/pistolStore/buyAmmoButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Ammo  Price: 1000"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyAmmoButton" type="Button" parent="UI/store/storeComponents/pistolStore/buyAmmoButton"]
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="silencerStore" type="Node2D" parent="UI/store/storeComponents"]
+visible = false
+position = Vector2(-100, 6)
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/silencerStore"]
+offset_right = 1153.0
+offset_bottom = 243.0
+text = "Silencer"
+label_settings = SubResource("LabelSettings_85g3d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyGunButton" type="Node2D" parent="UI/store/storeComponents/silencerStore"]
+position = Vector2(306, 235)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/store/storeComponents/silencerStore/buyGunButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/silencerStore/buyGunButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Gun Price: 1500"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyGunButton" type="Button" parent="UI/store/storeComponents/silencerStore/buyGunButton"]
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="buyAmmoButton" type="Node2D" parent="UI/store/storeComponents/silencerStore"]
+position = Vector2(721, 232)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/store/storeComponents/silencerStore/buyAmmoButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/silencerStore/buyAmmoButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Ammo  Price: 1000"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyAmmoButton" type="Button" parent="UI/store/storeComponents/silencerStore/buyAmmoButton"]
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="machineStore" type="Node2D" parent="UI/store/storeComponents"]
+visible = false
+position = Vector2(-100, 6)
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/machineStore"]
+offset_right = 1153.0
+offset_bottom = 243.0
+text = "Machine"
+label_settings = SubResource("LabelSettings_85g3d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyGunButton" type="Node2D" parent="UI/store/storeComponents/machineStore"]
+position = Vector2(306, 235)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/store/storeComponents/machineStore/buyGunButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/machineStore/buyGunButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Gun Price: 1500"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyGunButton" type="Button" parent="UI/store/storeComponents/machineStore/buyGunButton"]
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="buyAmmoButton" type="Node2D" parent="UI/store/storeComponents/machineStore"]
+position = Vector2(721, 232)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/store/storeComponents/machineStore/buyAmmoButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/store/storeComponents/machineStore/buyAmmoButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Ammo  Price: 1000"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buyAmmoButton" type="Button" parent="UI/store/storeComponents/machineStore/buyAmmoButton"]
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="gameOver" type="CanvasLayer" parent="UI"]
+
+[node name="gameOverScene" type="Node2D" parent="UI/gameOver"]
+
+[node name="Panel" type="Panel" parent="UI/gameOver/gameOverScene"]
+visible = false
+modulate = Color(0.3882353, 0.09019608, 0.105882354, 0)
+offset_left = -33.0
+offset_top = -37.0
+offset_right = 1184.0
+offset_bottom = 696.0
+
+[node name="Label" type="Label" parent="UI/gameOver/gameOverScene"]
+visible = false
+offset_right = 1155.0
+offset_bottom = 331.0
+text = "Game Over"
+label_settings = SubResource("LabelSettings_eb6dy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="menuButton" type="Node2D" parent="UI/gameOver/gameOverScene"]
+visible = false
+position = Vector2(422, 281)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/gameOver/gameOverScene/menuButton"]
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 289.0
+offset_bottom = 110.0
+texture = ExtResource("2_sugp2")
+
+[node name="Label" type="Label" parent="UI/gameOver/gameOverScene/menuButton"]
+offset_left = 29.0
+offset_top = 19.0
+offset_right = 287.0
+offset_bottom = 102.0
+text = "Menu"
+label_settings = SubResource("LabelSettings_choun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="UI/gameOver/gameOverScene/menuButton"]
+offset_left = 249.0
+offset_top = 105.0
+offset_right = 508.0
+offset_bottom = 196.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/gameOver/gameOverScene"]
+libraries = {
+&"": SubResource("AnimationLibrary_jbj1t")
+}
