@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://gfd26psjkbju"]
+[gd_scene load_steps=18 format=3 uid="uid://gfd26psjkbju"]
 
 [ext_resource type="Texture2D" uid="uid://dnlq5xegp718i" path="res://sprites/zombie_top-down-shooter/PNG/Man Blue/manBlue_stand.png" id="1_kuobi"]
 [ext_resource type="Script" uid="uid://bvxebc5h714hb" path="res://scripts/player.gd" id="1_pir3r"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://chn3g8tkwdxgh" path="res://sprites/zombie_top-down-shooter/PNG/Man Blue/manBlue_hold.png" id="5_mm1xv"]
 [ext_resource type="Texture2D" uid="uid://rtv1gsy3htw7" path="res://sprites/zombie_top-down-shooter/PNG/Tiles/tile_241.png" id="6_qe8hj"]
 [ext_resource type="AudioStream" uid="uid://5hvn2jlucgb7" path="res://sprites/game_ui-pack/Sounds/click-a.ogg" id="7_couud"]
+[ext_resource type="Script" uid="uid://cd30ihf24dgfo" path="res://scripts/camera_2d.gd" id="8_mm1xv"]
 [ext_resource type="AudioStream" uid="uid://dt1ewdeibxouq" path="res://sprites/game_ui-pack/Sounds/tap-b.ogg" id="8_pir3r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kuobi"]
@@ -142,6 +143,7 @@ position = Vector2(53, 0)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
+script = ExtResource("8_mm1xv")
 
 [node name="TimerKnifeAttack" type="Timer" parent="."]
 
