@@ -113,3 +113,7 @@ func _on_timer_hurting_timeout():
 				camera_shaker.start_shake(10.0, 0.1)
 			take_damage(ZOMBIE_DAMAGE)
 			return
+
+	
+	
+	
