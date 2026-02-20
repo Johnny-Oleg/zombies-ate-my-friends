@@ -19,6 +19,7 @@ var is_invunnerable: bool = false
 
 func _ready():
 	add_to_group("player")
+	reload_timer.wait_time = global.RELOAD_TIME
 	reload_timer.one_shot = true
 	knife_attack_timer.one_shot = true
 	hurting_timer.wait_time = HURT_COOLDOWN
@@ -54,7 +55,7 @@ func get_input_vector() -> Vector2:
 		direction.y -= 1
 	return direction.normalized()
 	
-func 	handles_sprite_state():
+func handles_sprite_state():
 	var is_knife_attacking = shoot_controller.is_knife_attacking
 	var is_reloading = !reload_timer.is_stopped()
 	var is_shooting = Input.is_action_pressed("left_click")
@@ -109,6 +110,6 @@ func _on_timer_hurting_timeout():
 	for area in overlapping_areas:
 		if area.is_in_group("zombie"):
 			if camera_shaker:
-				camera_shaker.start_shake(8.0, 0.2)
+				camera_shaker.start_shake(10.0, 0.1)
 			take_damage(ZOMBIE_DAMAGE)
-			return	
+			return
