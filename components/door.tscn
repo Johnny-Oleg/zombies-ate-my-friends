@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://c7f0wqraorol1"]
+
+[ext_resource type="Texture2D" uid="uid://dxqdgp0jnalms" path="res://sprites/game_ui-pack/Vector/Red/button_rectangle_depth_border.svg" id="1_jd813"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pou60"]
+size = Vector2(47.5, 93.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mftlr"]
+size = Vector2(64, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hftii"]
+size = Vector2(47, 94)
+
+[sub_resource type="LabelSettings" id="LabelSettings_58skw"]
+font_size = 55
+
+[sub_resource type="LabelSettings" id="LabelSettings_i24i1"]
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eany1"]
+bg_color = Color(0.6, 0.6, 0.6, 0.6)
+
+[node name="door" type="Node2D" unique_id=369407081]
+
+[node name="bg" type="Node2D" parent="." unique_id=35582907]
+
+[node name="boards" type="ColorRect" parent="bg" unique_id=1633461845]
+offset_left = 38.0
+offset_top = -64.0
+offset_right = 55.0
+offset_bottom = 65.0
+color = Color(0.5137255, 0.3019608, 0.09411765, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="bg/boards" unique_id=121333400]
+layout_mode = 0
+offset_left = -28.0
+offset_right = 18.0
+offset_bottom = 129.0
+color = Color(0.5137255, 0.3019608, 0.09411765, 1)
+
+[node name="ColorRect" type="ColorRect" parent="bg" unique_id=396949840]
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = -46.0
+color = Color(0.5120137, 0.30143267, 0.09559504, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="bg" unique_id=1352455168]
+offset_top = 47.0
+offset_right = 64.0
+offset_bottom = 65.0
+color = Color(0.5137255, 0.3019608, 0.09411765, 1)
+
+[node name="Area2DR" type="Area2D" parent="." unique_id=925081547]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DR" unique_id=1975504805]
+position = Vector2(56.75, 0.25)
+shape = SubResource("RectangleShape2D_pou60")
+
+[node name="Area2DL" type="Area2D" parent="." unique_id=353777439]
+position = Vector2(-48, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DL" unique_id=1309689832]
+position = Vector2(56.75, 0.25)
+shape = SubResource("RectangleShape2D_pou60")
+
+[node name="collisions" type="Node2D" parent="." unique_id=1812907088]
+
+[node name="StaticBody2DCorners" type="StaticBody2D" parent="collisions" unique_id=245133362]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=1674545284]
+position = Vector2(32, -55.5)
+shape = SubResource("RectangleShape2D_mftlr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=986980611]
+position = Vector2(32, 56)
+shape = SubResource("RectangleShape2D_mftlr")
+
+[node name="StaticBody2DWall" type="StaticBody2D" parent="collisions" unique_id=1399770333 groups=["entry"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DWall" unique_id=1913440385]
+position = Vector2(32.5, 0)
+shape = SubResource("RectangleShape2D_hftii")
+
+[node name="StaticBody2DDoor" type="StaticBody2D" parent="collisions" unique_id=812761703 groups=["entry"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DDoor" unique_id=1953255926]
+position = Vector2(32.5, 0)
+shape = SubResource("RectangleShape2D_hftii")
+
+[node name="CanvasLayerR" type="CanvasLayer" parent="." unique_id=1432284740]
+
+[node name="Label" type="Label" parent="CanvasLayerR" unique_id=1680664893]
+offset_right = 1152.0
+offset_bottom = 219.0
+text = "Unlock door?"
+label_settings = SubResource("LabelSettings_58skw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerR" unique_id=884213780]
+offset_left = 412.0
+offset_top = 181.0
+offset_right = 728.0
+offset_bottom = 270.0
+texture = ExtResource("1_jd813")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="CanvasLayerR/NinePatchRect" unique_id=356759874]
+layout_mode = 0
+offset_right = 314.0
+offset_bottom = 85.0
+text = "1000"
+label_settings = SubResource("LabelSettings_i24i1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonBuyR" type="Button" parent="CanvasLayerR/NinePatchRect" unique_id=357049171]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_eany1")
+
+[node name="CanvasLayerL" type="CanvasLayer" parent="." unique_id=786513440]
+
+[node name="Label" type="Label" parent="CanvasLayerL" unique_id=1755108093]
+offset_right = 1152.0
+offset_bottom = 219.0
+text = "Unlock door?"
+label_settings = SubResource("LabelSettings_58skw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerL" unique_id=953813000]
+offset_left = 412.0
+offset_top = 181.0
+offset_right = 728.0
+offset_bottom = 270.0
+texture = ExtResource("1_jd813")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="CanvasLayerL/NinePatchRect" unique_id=578891096]
+layout_mode = 0
+offset_right = 314.0
+offset_bottom = 85.0
+text = "1000"
+label_settings = SubResource("LabelSettings_i24i1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonBuyL" type="Button" parent="CanvasLayerL/NinePatchRect" unique_id=251508719]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_eany1")

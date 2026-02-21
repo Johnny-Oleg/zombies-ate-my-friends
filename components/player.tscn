@@ -139,7 +139,7 @@ position = Vector2(28.84616, 1.1538467)
 shape = SubResource("RectangleShape2D_kuobi")
 disabled = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1942983403]
+[node name="Area2D" type="Area2D" parent="." unique_id=1942983403 groups=["player"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=656655909]
 position = Vector2(-1, 0)
