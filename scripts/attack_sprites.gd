@@ -1,15 +1,15 @@
 extends Node2D
 
-func _process(delta: float) -> void:
-	if global.current_items[global.current_slot] == "pistol":
+func _process(delta):
+	if global.current_items[global.current_slot][0] == "pistol":
 		$pistol.visible = true
 		$silencer.visible = false
 		$machine.visible = false
-	elif global.current_items[global.current_slot] == "silencer":
+	elif global.current_items[global.current_slot][0] == "silencer":
 		$pistol.visible = false
 		$silencer.visible = true
 		$machine.visible = false
-	elif global.current_items[global.current_slot] == "machine":
+	elif global.current_items[global.current_slot][0] == "machine":
 		$pistol.visible = false
 		$silencer.visible = false
 		$machine.visible = true

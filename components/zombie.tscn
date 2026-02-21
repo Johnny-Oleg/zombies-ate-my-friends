@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c5mrh73sr0exl"]
 
+[ext_resource type="Script" uid="uid://jasnaustnb8b" path="res://scripts/zombie.gd" id="1_fk42m"]
 [ext_resource type="Texture2D" uid="uid://bwthb7gkqvrs2" path="res://sprites/zombie_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="1_v4s4g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4s4g"]
@@ -8,7 +9,64 @@ size = Vector2(30, 56)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk42m"]
 size = Vector2(43, 56)
 
+[sub_resource type="Animation" id="Animation_idork"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pu458"]
+resource_name = "hurting"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4wk1i"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6nedx"]
+_data = {
+&"RESET": SubResource("Animation_idork"),
+&"hurting": SubResource("Animation_pu458"),
+&"idle": SubResource("Animation_4wk1i")
+}
+
 [node name="zombie" type="CharacterBody2D" unique_id=1878785858]
+collision_layer = 2
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_fk42m")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=478482330]
 texture_filter = 1
@@ -27,3 +85,10 @@ shape = SubResource("RectangleShape2D_fk42m")
 debug_color = Color(0.9149196, 0.23458198, 0.44261482, 0.41960785)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=833345428]
+libraries/ = SubResource("AnimationLibrary_6nedx")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1996044733]
+path_postprocessing = 1
+debug_enabled = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

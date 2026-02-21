@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bwthb7gkqvrs2" path="res://sprites/zombie_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://bsbe3j3cpujkw" path="res://sprites/game_ui-pack/PNG/Red/Default/button_rectangle_depth_border.png" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://gfd26psjkbju" path="res://components/player.tscn" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c5mrh73sr0exl" path="res://components/zombie.tscn" id="3_tbgi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("1_0wfyh")
@@ -313,7 +314,9 @@ tile_set = SubResource("TileSet_tipki")
 
 [node name="player" parent="gameWorld" unique_id=1643877585 instance=ExtResource("2_tbgi4")]
 position = Vector2(545, 511)
-speed = 400.0
+
+[node name="zombie" parent="gameWorld" unique_id=1878785858 instance=ExtResource("3_tbgi4")]
+position = Vector2(268, 507)
 
 [node name="UI" type="Node2D" parent="." unique_id=1615305198]
 
