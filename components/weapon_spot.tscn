@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cws4qyxxxo3rm"]
+
+[ext_resource type="Script" uid="uid://dbkjuv1pbr432" path="res://scripts/weapon_spot.gd" id="1_e6rjx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3iwr"]
+size = Vector2(134, 49)
+
+[node name="weaponSpot" type="Node2D" unique_id=1242610066]
+script = ExtResource("1_e6rjx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=574195671]
+offset_right = 134.0
+offset_bottom = 49.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=957819864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1383310274]
+position = Vector2(67, 24.5)
+shape = SubResource("RectangleShape2D_v3iwr")
+
+[node name="images" type="Node2D" parent="." unique_id=1402777458]
+
+[node name="pistol" type="Node2D" parent="images" unique_id=183527469]
+visible = false
+position = Vector2(1, -5)
+
+[node name="ColorRect" type="ColorRect" parent="images/pistol" unique_id=935683327]
+offset_left = 37.0
+offset_top = 11.0
+offset_right = 100.0
+offset_bottom = 23.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="images/pistol" unique_id=1553792964]
+offset_left = 37.0
+offset_top = 23.0
+offset_right = 56.0
+offset_bottom = 49.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="images/pistol" unique_id=2136469610]
+offset_left = 56.0
+offset_top = 23.0
+offset_right = 67.0
+offset_bottom = 34.0
+color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[node name="silencer" type="Node2D" parent="images" unique_id=1760809966]
+visible = false
+position = Vector2(1, -5)
+
+[node name="ColorRect" type="ColorRect" parent="images/silencer" unique_id=1368577958]
+offset_left = 37.0
+offset_top = 11.0
+offset_right = 100.0
+offset_bottom = 23.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="images/silencer" unique_id=141285703]
+offset_left = 81.0
+offset_top = 13.0
+offset_right = 111.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="images/silencer" unique_id=1203304302]
+offset_left = 37.0
+offset_top = 23.0
+offset_right = 56.0
+offset_bottom = 49.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="images/silencer" unique_id=469032449]
+offset_left = 56.0
+offset_top = 23.0
+offset_right = 67.0
+offset_bottom = 34.0
+color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[node name="machine" type="Node2D" parent="images" unique_id=1684969193]
+visible = false
+position = Vector2(1, -5)
+
+[node name="ColorRect" type="ColorRect" parent="images/machine" unique_id=660732484]
+offset_left = 37.0
+offset_top = 11.0
+offset_right = 100.0
+offset_bottom = 23.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="images/machine" unique_id=544697160]
+offset_left = 87.0
+offset_top = 19.0
+offset_right = 117.0
+offset_bottom = 29.89273
+rotation = 1.5707964
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="images/machine" unique_id=98678968]
+offset_left = 37.0
+offset_top = 23.0
+offset_right = 56.0
+offset_bottom = 49.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="images/machine" unique_id=7898265]
+offset_left = 56.0
+offset_top = 23.0
+offset_right = 67.0
+offset_bottom = 34.0
+color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

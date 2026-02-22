@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://gfd26psjkbju" path="res://components/player.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c5mrh73sr0exl" path="res://components/zombie.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://x4txtbqaww6" path="res://components/barrier_v.tscn" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://c7f0wqraorol1" path="res://components/door.tscn" id="4_tipki"]
+[ext_resource type="PackedScene" uid="uid://cws4qyxxxo3rm" path="res://components/weapon_spot.tscn" id="5_85g3d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("1_0wfyh")
@@ -341,9 +343,11 @@ position = Vector2(1153, 513)
 position = Vector2(1536, -512)
 
 [node name="barrierV4" parent="gameWorld/barriers" unique_id=1433945218 instance=ExtResource("3_tipki")]
+visible = false
 position = Vector2(1152, -512)
 
 [node name="barrierV5" parent="gameWorld/barriers" unique_id=1754213593 instance=ExtResource("3_tipki")]
+visible = false
 position = Vector2(-129, -512)
 
 [node name="barrierV6" parent="gameWorld/barriers" unique_id=116721305 instance=ExtResource("3_tipki")]
@@ -351,6 +355,47 @@ position = Vector2(-383, -576)
 
 [node name="barrierV7" parent="gameWorld/barriers" unique_id=1822885045 instance=ExtResource("3_tipki")]
 position = Vector2(-321, -191)
+
+[node name="doors" type="Node2D" parent="gameWorld" unique_id=1543198064]
+
+[node name="door" parent="gameWorld/doors" unique_id=291575241 instance=ExtResource("4_tipki")]
+position = Vector2(-65, 64)
+left_of_door = "left"
+right_of_door = "bottom"
+
+[node name="door2" parent="gameWorld/doors" unique_id=1664860022 instance=ExtResource("4_tipki")]
+position = Vector2(1152, 64)
+left_of_door = "bottom"
+right_of_door = "right"
+
+[node name="door3" parent="gameWorld/doors" unique_id=580370484 instance=ExtResource("4_tipki")]
+position = Vector2(1152, -512)
+left_of_door = "top"
+right_of_door = "right"
+
+[node name="door4" parent="gameWorld/doors" unique_id=387835038 instance=ExtResource("4_tipki")]
+position = Vector2(-128, -512)
+left_of_door = "left"
+right_of_door = "top"
+
+[node name="gunSpots" type="Node2D" parent="gameWorld" unique_id=658673391]
+
+[node name="weaponSpot" parent="gameWorld/gunSpots" unique_id=1242610066 instance=ExtResource("5_85g3d")]
+position = Vector2(496, 16)
+
+[node name="weaponSpot2" parent="gameWorld/gunSpots" unique_id=1293724935 instance=ExtResource("5_85g3d")]
+position = Vector2(487, -893)
+weapon_type = "machine"
+
+[node name="weaponSpot3" parent="gameWorld/gunSpots" unique_id=1524813890 instance=ExtResource("5_85g3d")]
+position = Vector2(1457, -521)
+rotation = 1.5707964
+weapon_type = "silencer"
+
+[node name="weaponSpot4" parent="gameWorld/gunSpots" unique_id=10007726 instance=ExtResource("5_85g3d")]
+position = Vector2(-203, -429)
+rotation = 1.5707964
+weapon_type = "silencer"
 
 [node name="player" parent="gameWorld" unique_id=1643877585 instance=ExtResource("2_tbgi4")]
 position = Vector2(545, 511)

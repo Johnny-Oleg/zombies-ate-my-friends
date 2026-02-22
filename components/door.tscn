@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://c7f0wqraorol1"]
 
+[ext_resource type="Texture2D" uid="uid://22txnm0o3o4s" path="res://sprites/zombie_top-down-shooter/Tilesheet/tilesheet_complete.png" id="1_58skw"]
+[ext_resource type="Script" uid="uid://dcq5or7mkh45l" path="res://scripts/door.gd" id="1_i24i1"]
 [ext_resource type="Texture2D" uid="uid://dxqdgp0jnalms" path="res://sprites/game_ui-pack/Vector/Red/button_rectangle_depth_border.svg" id="1_jd813"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i24i1"]
+texture = ExtResource("1_58skw")
+texture_region_size = Vector2i(64, 64)
+4:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_eany1"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_i24i1")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pou60"]
 size = Vector2(47.5, 93.5)
@@ -22,8 +33,20 @@ font_color = Color(0, 0, 0, 1)
 bg_color = Color(0.6, 0.6, 0.6, 0.6)
 
 [node name="door" type="Node2D" unique_id=369407081]
+script = ExtResource("1_i24i1")
 
 [node name="bg" type="Node2D" parent="." unique_id=35582907]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="bg" unique_id=904717866]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 255, 255, 0, 0, 4, 0, 3, 0, 0, 0)
+tile_set = SubResource("TileSet_eany1")
+
+[node name="ColorRect3" type="ColorRect" parent="bg" unique_id=1122503202]
+offset_left = 3.0
+offset_top = -9.0
+offset_right = 62.0
+offset_bottom = 9.0
+color = Color(0.5137255, 0.3019608, 0.09411765, 1)
 
 [node name="boards" type="ColorRect" parent="bg" unique_id=1633461845]
 offset_left = 38.0
@@ -91,6 +114,7 @@ position = Vector2(32.5, 0)
 shape = SubResource("RectangleShape2D_hftii")
 
 [node name="CanvasLayerR" type="CanvasLayer" parent="." unique_id=1432284740]
+visible = false
 
 [node name="Label" type="Label" parent="CanvasLayerR" unique_id=1680664893]
 offset_right = 1152.0
@@ -122,12 +146,13 @@ vertical_alignment = 1
 
 [node name="ButtonBuyR" type="Button" parent="CanvasLayerR/NinePatchRect" unique_id=357049171]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 312.0
+offset_bottom = 86.0
 theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_eany1")
 
 [node name="CanvasLayerL" type="CanvasLayer" parent="." unique_id=786513440]
+visible = false
 
 [node name="Label" type="Label" parent="CanvasLayerL" unique_id=1755108093]
 offset_right = 1152.0
@@ -159,7 +184,14 @@ vertical_alignment = 1
 
 [node name="ButtonBuyL" type="Button" parent="CanvasLayerL/NinePatchRect" unique_id=251508719]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 314.0
+offset_bottom = 86.0
 theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_eany1")
+
+[connection signal="area_entered" from="Area2DR" to="." method="_on_area_2dr_area_entered"]
+[connection signal="area_exited" from="Area2DR" to="." method="_on_area_2dr_area_exited"]
+[connection signal="area_entered" from="Area2DL" to="." method="_on_area_2dl_area_entered"]
+[connection signal="area_exited" from="Area2DL" to="." method="_on_area_2dl_area_exited"]
+[connection signal="pressed" from="CanvasLayerR/NinePatchRect/ButtonBuyR" to="." method="_on_button_buy_r_pressed"]
+[connection signal="pressed" from="CanvasLayerL/NinePatchRect/ButtonBuyL" to="." method="_on_button_buy_l_pressed"]
