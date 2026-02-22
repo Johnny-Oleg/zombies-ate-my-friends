@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c7f0wqraorol1" path="res://components/door.tscn" id="4_tipki"]
 [ext_resource type="PackedScene" uid="uid://cws4qyxxxo3rm" path="res://components/weapon_spot.tscn" id="5_85g3d"]
 [ext_resource type="Script" uid="uid://kde65k0xm7b0" path="res://scripts/store_components.gd" id="10_choun"]
+[ext_resource type="Script" uid="uid://cer6vwsvddw6" path="res://scripts/game_screen.gd" id="10_ya4ey"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("1_0wfyh")
@@ -471,9 +472,9 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_tipki")
 
 [node name="inGame" type="CanvasLayer" parent="UI" unique_id=1048829894]
-visible = false
 
 [node name="gameScreen" type="Node2D" parent="UI/inGame" unique_id=222555501]
+script = ExtResource("10_ya4ey")
 
 [node name="healthBar" type="ProgressBar" parent="UI/inGame/gameScreen" unique_id=780489742]
 offset_left = 19.0
@@ -551,6 +552,7 @@ label_settings = SubResource("LabelSettings_tipki")
 [node name="gunName" type="Node2D" parent="UI/inGame/gameScreen" unique_id=18392780]
 
 [node name="LabelPistol" type="Label" parent="UI/inGame/gameScreen/gunName" unique_id=316628284]
+visible = false
 offset_left = 191.0
 offset_top = 70.0
 offset_right = 303.0
