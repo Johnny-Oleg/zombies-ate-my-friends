@@ -16,9 +16,6 @@ func _process(delta):
 		$images/silencer.visible = false
 		$images/machine.visible = true
 		
-		
-
-
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("player"):
 		if weapon_type == "pistol":

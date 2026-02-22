@@ -34,13 +34,13 @@ func cancel_reload_and_state() -> void:
 		can_fire = true
 		
 func handle_reload_interrupt() -> void:
-	if not reload_timer.is_stopped() and Input.is_action_just_pressed("left_click"):
+	if not reload_timer.is_stopped() and Input.is_action_just_released("left_click"):
 		global.RELOADING = false
 		reload_timer.start()
 		can_fire = true
 		
 func handle_shooting() -> void:
-	if global.STORE_OPENED != null:
+	if global.STORE_OPENED != "":
 		return
 	if ignore_next_shot_press and Input.is_action_just_pressed("left_click"):
 		ignore_next_shot_press = false

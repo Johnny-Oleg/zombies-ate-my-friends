@@ -9,7 +9,7 @@ var GAME_ON = true
 var GAME_OVER = false
 var MONEY = 22500
 var PLAYER_HEALTH = 90.0
-var STORE_OPENED = null
+var STORE_OPENED = ""
 var RELOADING = false
 
 var current_items = [
