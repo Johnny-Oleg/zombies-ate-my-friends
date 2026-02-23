@@ -5,12 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://dydgvsd6rwar7" path="res://components/barrier_h.tscn" id="2_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bsbe3j3cpujkw" path="res://sprites/game_ui-pack/PNG/Red/Default/button_rectangle_depth_border.png" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://gfd26psjkbju" path="res://components/player.tscn" id="2_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://c5mrh73sr0exl" path="res://components/zombie.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://x4txtbqaww6" path="res://components/barrier_v.tscn" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://c7f0wqraorol1" path="res://components/door.tscn" id="4_tipki"]
 [ext_resource type="PackedScene" uid="uid://cws4qyxxxo3rm" path="res://components/weapon_spot.tscn" id="5_85g3d"]
+[ext_resource type="Script" uid="uid://bu7n7luwm1w" path="res://scripts/spawner_node.gd" id="6_trceg"]
+[ext_resource type="Script" uid="uid://cwu5ij56m8xno" path="res://scripts/ui.gd" id="8_trceg"]
 [ext_resource type="Script" uid="uid://kde65k0xm7b0" path="res://scripts/store_components.gd" id="10_choun"]
 [ext_resource type="Script" uid="uid://cer6vwsvddw6" path="res://scripts/game_screen.gd" id="10_ya4ey"]
+[ext_resource type="Script" uid="uid://c737intikvqv5" path="res://scripts/game_over_scene.gd" id="12_eb6dy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("1_0wfyh")
@@ -399,16 +401,65 @@ position = Vector2(-203, -429)
 rotation = 1.5707964
 weapon_type = "silencer"
 
+[node name="spawnerNode" type="Node2D" parent="gameWorld" unique_id=1581961691]
+script = ExtResource("6_trceg")
+
+[node name="zombiePoints" type="Node2D" parent="gameWorld/spawnerNode" unique_id=747614877]
+
+[node name="bottom" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=1342318387]
+
+[node name="point" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=83884173 groups=["zomPoints"]]
+position = Vector2(116, -244)
+
+[node name="point2" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=103011533 groups=["zomPoints"]]
+position = Vector2(1016, -215)
+
+[node name="point3" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=868643589 groups=["zomPoints"]]
+position = Vector2(1277, 498)
+
+[node name="point4" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=336811490 groups=["zomPoints"]]
+position = Vector2(-169, 492)
+
+[node name="top" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=122735964]
+
+[node name="point11" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=988115473]
+position = Vector2(775, -1149)
+
+[node name="point12" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=263093119]
+position = Vector2(126, -1167)
+
+[node name="point13" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=1722602180]
+position = Vector2(297, -934)
+
+[node name="left" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=165110495]
+
+[node name="point5" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/left" unique_id=69065794]
+position = Vector2(-486, -253)
+
+[node name="point6" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/left" unique_id=514015976]
+position = Vector2(-500, -604)
+
+[node name="point7" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/left" unique_id=991918864]
+position = Vector2(238, -526)
+
+[node name="right" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=878454696]
+
+[node name="point8" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/right" unique_id=1524175606]
+position = Vector2(1713, -544)
+
+[node name="point9" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/right" unique_id=876745488]
+position = Vector2(1583, -25)
+
+[node name="point10" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/right" unique_id=1019894245]
+position = Vector2(999, -556)
+
+[node name="TimerSpawn" type="Timer" parent="gameWorld/spawnerNode" unique_id=1040142555]
+
 [node name="player" parent="gameWorld" unique_id=1643877585 instance=ExtResource("2_tbgi4")]
 position = Vector2(545, 511)
 
-[node name="zombie" parent="gameWorld" unique_id=1878785858 instance=ExtResource("3_tbgi4")]
-position = Vector2(-230, 507)
-
-[node name="zombie2" parent="gameWorld" unique_id=1698654060 instance=ExtResource("3_tbgi4")]
-position = Vector2(127, -221)
-
 [node name="UI" type="Node2D" parent="." unique_id=1615305198]
+script = ExtResource("8_trceg")
 
 [node name="menu" type="CanvasLayer" parent="UI" unique_id=828850361]
 visible = false
@@ -472,6 +523,7 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_tipki")
 
 [node name="inGame" type="CanvasLayer" parent="UI" unique_id=1048829894]
+visible = false
 
 [node name="gameScreen" type="Node2D" parent="UI/inGame" unique_id=222555501]
 script = ExtResource("10_ya4ey")
@@ -579,6 +631,7 @@ text = "Machine"
 label_settings = SubResource("LabelSettings_tipki")
 
 [node name="store" type="CanvasLayer" parent="UI" unique_id=744341962]
+visible = false
 
 [node name="storeComponents" type="Node2D" parent="UI/store" unique_id=1955858635]
 script = ExtResource("10_choun")
@@ -791,6 +844,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
 visible = false
 
 [node name="gameOverScene" type="Node2D" parent="UI/gameOver" unique_id=217708597]
+script = ExtResource("12_eb6dy")
 
 [node name="Panel" type="Panel" parent="UI/gameOver/gameOverScene" unique_id=323671060]
 visible = false
@@ -841,9 +895,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ya4ey")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/gameOver/gameOverScene" unique_id=1794695535]
 libraries/ = SubResource("AnimationLibrary_jbj1t")
 
+[connection signal="timeout" from="gameWorld/spawnerNode/TimerSpawn" to="gameWorld/spawnerNode" method="_on_timer_spawn_timeout"]
+[connection signal="pressed" from="UI/menu/buttonPlay/ButtonPlay" to="UI" method="_on_button_play_pressed"]
+[connection signal="pressed" from="UI/inGame/gameScreen/buttonQuit/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/silencerStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/silencerStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/machineStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/machineStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
+[connection signal="pressed" from="UI/gameOver/gameOverScene/menuButton/ButtonMenu" to="UI" method="_on_button_menu_pressed"]

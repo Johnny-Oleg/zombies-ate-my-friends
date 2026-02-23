@@ -5,9 +5,9 @@ const BULLETS_IN_CLIP = 2
 const AMMO_RESERVE = 3
 var SHOT_DELAY = 0.3
 
-var GAME_ON = true
+var GAME_ON = false
 var GAME_OVER = false
-var MONEY = 22500
+var MONEY = 500
 var PLAYER_HEALTH = 90.0
 var STORE_OPENED = ""
 var RELOADING = false
@@ -42,7 +42,7 @@ func reset_game_values():
 	GAME_OVER = false
 	MONEY = 500
 	PLAYER_HEALTH = 90.0
-	STORE_OPENED = null
+	STORE_OPENED = ""
 	RELOADING = false
 	current_slot = 0
 	wave = 1
